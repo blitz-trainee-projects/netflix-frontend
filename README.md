@@ -64,6 +64,15 @@ VITE_API_URL=https://jouw-backend.example.com
 
 Bij een deploy stel je dezelfde variabele in bij de hosting. Let op: Vite vult de waarde in tijdens de build, dus na een wijziging moet je opnieuw bouwen of de dev-server herstarten.
 
+### Deployen naar Azure Static Web Apps
+
+De workflow `.github/workflows/azure-static-web-apps.yml` deployt de app bij elke push naar `main` en maakt een preview per pull request. Er zijn twee instellingen nodig in GitHub (Settings → Secrets and variables → Actions):
+
+- **Secret** `AZURE_STATIC_WEB_APPS_API_TOKEN`: het deploy-token. Haal het op met `az staticwebapp secrets list --name <app> --resource-group <rg> --query "properties.apiKey" -o tsv`, of via de Portal (Static Web App → Manage deployment token).
+- **Variable** `VITE_API_URL`: het adres van de backend, bijvoorbeeld `https://jouw-backend.example.com`.
+
+Ontbreekt `VITE_API_URL`, dan stopt de workflow met een fout.
+
 ## Mijn fouten en oplossingen
 
 De backend en frontend hebben niet dezelfde origin. Door in de backend aan te geven dat je ook vanaf de origin van de frontend mag communiceren, wordt dit probleem opgelost.
