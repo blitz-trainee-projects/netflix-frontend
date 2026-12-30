@@ -54,6 +54,16 @@ Je hebt geen terminal nodig. Alles gaat via WebStorm.
 
 Meer uitleg staat in de [handleiding WebStorm en Node.js](docs/webstorm/00-webstorm-en-node.md).
 
+### Ander backend-adres
+
+Het backend-adres komt uit de omgevingsvariabele `VITE_API_URL`. Staat die er niet, dan wordt `http://127.0.0.1:8000` gebruikt. Zet je de variabele in een `.env.local` in de projectmap (wordt door git genegeerd), dan gebruikt de app dat adres:
+
+```
+VITE_API_URL=https://jouw-backend.example.com
+```
+
+Bij een deploy stel je dezelfde variabele in bij de hosting. Let op: Vite vult de waarde in tijdens de build, dus na een wijziging moet je opnieuw bouwen of de dev-server herstarten.
+
 ## Mijn fouten en oplossingen
 
 De backend en frontend hebben niet dezelfde origin. Door in de backend aan te geven dat je ook vanaf de origin van de frontend mag communiceren, wordt dit probleem opgelost.
